@@ -2,7 +2,7 @@
 
 [Play in your browser](https://billus-bucket.moooviez.workers.dev/)
 
-[GitHub Pages mirror](https://gr33nops.github.io/Billus-Bucket/)
+[GitHub Pages mirror](https://z41n0.github.io/Billus-Bucket/)
 
 A crisp `320×180` pixel-art rooftop arcade game built with C# and MonoGame (DesktopGL + Browser WebAssembly via KNI BlazorGL).
 

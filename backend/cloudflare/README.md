@@ -19,7 +19,7 @@ What this script does automatically:
 4. Deploys `src/index.mjs` and generates a secure 64-character `PLAYER_HASH_SALT` secret (never stored in git or client files).
 5. Writes your live `https://billus-bucket-leaderboard.<your-subdomain>.workers.dev` URL into `BillusBucket.Web/wwwroot/platform-config.js`.
 
-After running it, commit and push `BillusBucket.Web/wwwroot/platform-config.js` (and `backend/cloudflare/wrangler.jsonc`) to `main` so GitHub Actions updates `https://gr33nops.github.io/Billus-Bucket/`.
+After running it, commit and push `BillusBucket.Web/wwwroot/platform-config.js` (and `backend/cloudflare/wrangler.jsonc`) to `main` so GitHub Actions updates `https://z41n0.github.io/Billus-Bucket/`.
 
 ---
 

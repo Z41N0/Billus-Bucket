@@ -19,6 +19,6 @@ window.BILLU_PLATFORM_CONFIG = Object.assign({
     // - Cloudflare Worker + D1 (recommended): set sharedLeaderboardEndpointUrl to your *.workers.dev URL and leave sharedLeaderboardPublicKey as "".
     // - Supabase Edge Function: set sharedLeaderboardEndpointUrl and public anon key (never service_role).
     sharedLeaderboardEnabled: true,
-    sharedLeaderboardEndpointUrl: "https://billus-bucket-leaderboard.moooviez.workers.dev",
+    sharedLeaderboardEndpointUrl: "https://billus-bucket-leaderboard.gr33nops.workers.dev",
     sharedLeaderboardPublicKey: ""
 }, window.BILLU_PLATFORM_CONFIG || {});

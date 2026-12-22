@@ -1,0 +1,16 @@
+{
+  "name": "billus-bucket-leaderboard",
+  "account_id": "1965f23cb99ae55b123e8eaa1c37e38e",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-10-01",
+  "vars": {
+    "ALLOWED_ORIGINS": "https://html-classic.itch.zone,https://html.itch.zone,https://z41n0.github.io,https://billus-bucket.moooviez.workers.dev,http://127.0.0.1:5099,http://localhost:5099"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "billus-bucket-leaderboard",
+      "database_id": "2b433844-0a7e-449e-ad1c-2e897f6362e5"
+    }
+  ]
+}

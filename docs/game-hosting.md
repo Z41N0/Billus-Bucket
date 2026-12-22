@@ -1,6 +1,6 @@
 # Game hosting
 
-Play at **https://billus-bucket.moooviez.workers.dev/**. The GitHub Pages mirror is still available at https://gr33nops.github.io/Billus-Bucket/.
+Play at **https://billus-bucket.moooviez.workers.dev/**. The GitHub Pages mirror is still available at https://z41n0.github.io/Billus-Bucket/.
 
 ## Why there are two addresses
 
