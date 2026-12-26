@@ -1,33 +1,30 @@
-# Game hosting
+# Hosting the game
 
-Play at **https://billus-bucket.moooviez.workers.dev/**. The GitHub Pages mirror is still available at https://z41n0.github.io/Billus-Bucket/.
+Most people play on [itch.io](https://z41n0.itch.io/billus-bucket). The same browser build is also on
+two other hosts:
 
-## Why there are two addresses
+- Cloudflare: https://billus-bucket.moooviez.workers.dev/
+- GitHub Pages: https://z41n0.github.io/Billus-Bucket/
 
-On 11 November 2026, a direct IPv4 request to GitHub Pages timed out after 15 seconds while IPv6 returned the page. Retesting individual GitHub IPv4 addresses also showed variable response times. This can leave a browser waiting before it even receives the HTML loading screen; reducing game download size cannot resolve that connection failure.
+## Updating them
 
-The Cloudflare host serves the same published game as static assets. It does not proxy game files from GitHub or need a game server to wake up. Missing files return 404 instead of HTML, which keeps broken runtime requests diagnosable.
-
-The new host returned HTML over IPv4, and a fresh Chromium session explicitly pinned to IPv4 loaded the game, moved Billu, paused, and read the shared leaderboard without browser errors. These checks do not guarantee every network or browser will have identical response times.
-
-## Update the Cloudflare game
-
-GitHub Actions continues to publish the GitHub Pages mirror. Publish the Cloudflare copy after game updates with:
+GitHub Actions updates the GitHub Pages copy on every push to `main`. To update the Cloudflare copy:
 
 ```powershell
-# Uses existing Wrangler login; publishes the web game and uploads its static assets.
-./tools/deploy_cloudflare_game.ps1
-
-# Check configuration and packaging without deploying.
+# Check the files without uploading them
 ./tools/deploy_cloudflare_game.ps1 -DryRun
+
+# Upload the game
+./tools/deploy_cloudflare_game.ps1
 ```
 
-The script pins Wrangler 4.156.0 and uses `hosting/cloudflare/wrangler.jsonc`. Authentication remains in Wrangler's credential store. No account tokens are stored in source control. The output is generated under `dist/cloudflare/`.
+You need to be signed in to Wrangler. The settings are in `hosting/cloudflare/wrangler.jsonc`.
 
-The leaderboard stays in the existing `billus-bucket-leaderboard` Worker and its existing D1 database. Its allowed origins include both game addresses. A future hostname change must update that allowlist and redeploy the leaderboard configuration too.
+The leaderboard server only accepts scores from addresses in `ALLOWED_ORIGINS`, in
+`backend/cloudflare/wrangler.jsonc`. If the game moves to a new address, add it there and deploy the
+leaderboard again.
 
-## Existing profiles
+## Names and best scores
 
-Browsers keep local storage separate for each website. A name or best score saved only on the GitHub address does not automatically appear on the Cloudflare address. Use the leaderboard's Save Code to reconnect an existing cloud profile on the new site. All-time online rankings use the same database and never reset.
-
-Cloudflare references: [static asset configuration](https://developers.cloudflare.com/workers/static-assets/binding/) and [static asset serving](https://developers.cloudflare.com/workers/static-assets/get-started/).
+Browsers save data separately for each website, so a name or best score saved on one host does not
+show up on another. Use your Save Code to move them.

@@ -1,5 +1,5 @@
 // ============================================================================
-// Billu's Bucket — Cloudflare Worker + D1 All-Time Leaderboard & Cloud Profile API
+// Billu's Bucket: Cloudflare Worker + D1 All-Time Leaderboard & Cloud Profile API
 // ============================================================================
 // Zero external npm runtime dependencies. Supports:
 //   - Custom player names (2..12 chars, profanity-filtered for App Store / portal UGC safety)

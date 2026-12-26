@@ -1,10 +1,8 @@
-# Cloudflare Workers + D1 All-Time Leaderboard Backend
+# Leaderboard server
 
-Free, **never-pausing** serverless SQLite leaderboard backend for **Billu's Bucket** (100,000 requests/day + 5 GB D1 storage on Cloudflare's Free plan, no credit card required, and never auto-pauses when idle).
+The online leaderboard for Billu's Bucket. It is a Cloudflare Worker with a D1 database, and it runs on Cloudflare's free plan.
 
----
-
-## Option A — 1-Command Setup from Terminal (Recommended)
+## Setting it up with the script
 
 From the repository root in PowerShell:
 
@@ -12,18 +10,16 @@ From the repository root in PowerShell:
 pwsh ./tools/deploy_cloudflare_leaderboard.ps1
 ```
 
-What this script does automatically:
+The script:
 1. Opens your browser once to log into your free Cloudflare account (`wrangler login`).
 2. Creates the `billus-bucket-leaderboard` D1 SQLite database and binds its UUID in `wrangler.jsonc`.
 3. Runs `schema.sql`, then applies tracked D1 migrations to upgrade existing databases without dropping scores.
-4. Deploys `src/index.mjs` and generates a secure 64-character `PLAYER_HASH_SALT` secret (never stored in git or client files).
+4. Deploys `src/index.mjs` and generates a 64-character `PLAYER_HASH_SALT` secret (never stored in git or client files).
 5. Writes your live `https://billus-bucket-leaderboard.<your-subdomain>.workers.dev` URL into `BillusBucket.Web/wwwroot/platform-config.js`.
 
 After running it, commit and push `BillusBucket.Web/wwwroot/platform-config.js` (and `backend/cloudflare/wrangler.jsonc`) to `main` so GitHub Actions updates `https://z41n0.github.io/Billus-Bucket/`.
 
----
-
-## Option B — 100% Browser Setup (Cloudflare Dashboard, No Terminal)
+## Setting it up in the Cloudflare dashboard
 
 1. Sign in at https://dash.cloudflare.com (Free plan, no credit card needed).
 2. **Create the D1 Database**:
@@ -39,7 +35,7 @@ After running it, commit and push `BillusBucket.Web/wwwroot/platform-config.js` 
      - Under **Bindings → Add → D1 database**: set Variable name to **`DB`** and select **`billus-bucket-leaderboard`**, then click **Deploy**.
      - Under **Variables and Secrets → Add**:
        - Type **Secret**, Name **`PLAYER_HASH_SALT`**, Value: any random 32+ character string.
-       - Type **Text**, Name **`ALLOWED_ORIGINS`**, Value: `https://gr33nops.github.io,http://127.0.0.1:5099,http://localhost:5099`
+       - Type **Text**, Name **`ALLOWED_ORIGINS`**, Value: `https://z41n0.github.io,http://127.0.0.1:5099,http://localhost:5099`
 5. **Connect the Game**:
    - Copy your Worker URL (e.g. `https://billus-bucket-leaderboard.<your-subdomain>.workers.dev`) into `BillusBucket.Web/wwwroot/platform-config.js`:
      ```javascript

@@ -1,10 +1,10 @@
 -- ============================================================================
--- Billu's Bucket — Shared Weekly Leaderboard & Cloud Profile Schema (D1/SQLite)
+-- Billu's Bucket: Shared Weekly Leaderboard & Cloud Profile Schema (D1/SQLite)
 -- ============================================================================
 -- Security model:
 -- 1. Cloudflare D1 has NO public client endpoint; only the bound Worker
 --    (`env.DB`) can query or mutate these tables.
--- 2. Raw player tokens and Save/Connect Codes are NEVER stored in D1 — only
+-- 2. Raw player tokens and Save/Connect Codes are NEVER stored in D1, only
 --    salted SHA-256 hashes (`player_hash`, `alias_hash`).
 -- 3. Ready for Web, Desktop, Google Play Store ('android' + google_play_hash),
 --    and Apple App Store ('ios' + apple_gamecenter_hash).

@@ -1,73 +1,74 @@
-# Billu's Bucket
+<h1 align="center">
+  <img src=".github/media/title.png" width="800" alt="Billu's Bucket">
+</h1>
 
-[Play in your browser](https://billus-bucket.moooviez.workers.dev/)
+<p align="center">
+  Catch falling rupee notes in a bucket. Stay away from the bombs.<br>
+  Made with C# and MonoGame.
+</p>
 
-[GitHub Pages mirror](https://z41n0.github.io/Billus-Bucket/)
+<p align="center">
+  <a href="https://z41n0.itch.io/billus-bucket"><b>Play on itch.io</b></a>
+</p>
 
-A crisp `320×180` pixel-art rooftop arcade game built with C# and MonoGame (DesktopGL + Browser WebAssembly via KNI BlazorGL).
+<p align="center">
+  <img src=".github/media/gameplay.gif" width="640" alt="Billu's Bucket gameplay">
+</p>
 
-Guide Billu across the rooftop to catch floating rupee notes (`Rs 10` to `Rs 5,000`) in his bucket while dodging falling bombs.
+## How to play
 
-## Learn the game code
+Move left and right to catch the notes, from Rs 10 to Rs 5000. They sway as they fall. Catching a
+bomb ends the run. More notes and bombs fall the longer you last, with a three-second break every
+16 seconds.
 
-Start with the [beginner guide](docs/learning-the-game.md). It gives a reading order, a folder map, a walkthrough of one gameplay frame, and explanations of the C# syntax used here.
+| | Keyboard | Mouse or touch |
+|---|---|---|
+| Move | `Left` / `Right` or `A` / `D` | Hold and drag |
+| Start or play again | `Enter` or `Space` | Press the button |
+| Pause | `P` or `Esc` | Pause button |
+| Mute | `M` | Music and sound buttons |
+| Leaderboard | `L` | Trophy button |
 
-The main loop is in [BillusBucketGame.cs](BillusBucket/BillusBucketGame.cs), and active gameplay is in [Game/Playing.cs](BillusBucket/Game/Playing.cs). Movement, falling objects, scoring, and animation each have a smaller file under `Gameplay/`. Drawing lives under `Presentation/`.
+On a phone, the game only works in landscape. The browser version has an online leaderboard, where
+you can set your name. Your Save Code moves your name and best score to another device, so keep it
+private. The Windows version keeps its own scores on your computer.
 
-To play locally while learning:
+## Building from source
+
+You need the .NET 8 and .NET 9 SDKs. The browser version uses 9, the rest uses 8.
 
 ```powershell
+# Play the desktop version
 dotnet run --project BillusBucket
+
+# Run the browser version on your computer
+dotnet run --project BillusBucket.Web
+
+# Run the tests
+dotnet run --project GameTests -c Release
+
+# Make the browser files in dist/
+pwsh ./tools/publish_web.ps1 -Platform web -CreateZip
 ```
 
-## Controls
+## Project layout
 
-- **Move**: `Left` / `Right`, `A` / `D`, mouse drag, or mobile touch drag
-- **Start / Resume / Retry**: `Enter`, `Space`, or click/tap the button
-- **Leaderboard**: Click/tap the top-right trophy icon button (below the speaker button) or press `L` on the Ready or Game-Over screen
-- **Pause / Resume**: `P`, `Esc`, or the top-right pause/play icon above the music button
-- **Mobile**: Turn the phone sideways to play. Portrait orientation shows a rotate prompt and pauses an active run.
-- **Mute All Audio**: `M` (or click/tap the top-right music and sound buttons)
+| Folder | What's in it |
+|---|---|
+| `BillusBucket/Game` | The main loop, input and content loading |
+| `BillusBucket/Gameplay` | Movement, falling objects, catching, scoring and animation |
+| `BillusBucket/Presentation` | Drawing the world, the menus and the pixel font |
+| `BillusBucket/Audio`, `BillusBucket/Assets` | Sound playback, and the art and sound files |
+| `BillusBucket/Leaderboards`, `Persistence`, `Platform` | Online scores, saves, and desktop and browser support |
+| `BillusBucket.Web` | The browser version |
+| `GameTests` | Tests for gameplay, scoring, the leaderboard and difficulty |
+| `art` | Aseprite source files |
+| `backend/cloudflare` | The leaderboard server |
+| `backend/supabase` | Another leaderboard server you can use instead. The game does not need it |
 
-## Project Structure
+## Guides
 
-- `BillusBucket/Game/` — Active gameplay, input helpers, and content loading for the main game class
-- `BillusBucket/Gameplay/` — Movement, spawns, falling objects, catch detection, scoring, and animation
-- `BillusBucket/Presentation/` — World and menu drawing, pixel font, and visual effects
-- `BillusBucket/Audio/` and `Assets/` — Sound playback and the game art/audio files
-- `BillusBucket/Leaderboards/`, `Persistence/`, and `Platform/` — Online scores, saves, and desktop/browser support
-- `BillusBucket.Web/` — HTML5 / WebAssembly browser target using KNI BlazorGL (`net9.0`) + JS bridge for CrazyGames SDK v3, Poki SDK v2, and safe `localStorage`
-- `GameTests/` — Automated unit tests for gameplay physics, scoring, leaderboard adapters, platform policies, and 100-seed 5-minute difficulty checks
-- `backend/cloudflare/` — Active Workers + D1 all-time leaderboard, custom names, Save Code profiles, schema and migrations
-- `tools/deploy_cloudflare_leaderboard.ps1` — Cloudflare provisioning and migration/deployment helper
-- `backend/supabase/` — Optional shared weekly Top-10 leaderboard Postgres schema (`schema.sql`) and Edge Function (`functions/leaderboard/index.ts`)
-- `tools/publish_web.ps1` — Builds portal-specific static WebAssembly bundles (`local`, `web`, `crazygames`, `poki`)
-- `hosting/cloudflare/` and `tools/deploy_cloudflare_game.ps1` — Static Cloudflare game host and its publish command; see [hosting notes](docs/game-hosting.md)
-- `docs/browser-and-leaderboards.md` — Full guide for platform configuration, optional Supabase setup, security risks, and CrazyGames/Poki submission checklists
-
-## Quick Commands
-
-```powershell
-# Build entire solution (Desktop + Browser WebAssembly + Tests)
-dotnet build BillusBucket.sln -c Release -warnaserror
-
-# Run all gameplay, leaderboard, platform SDK, and difficulty checks
-dotnet run --project GameTests/GameTests.csproj -c Release
-
-# Play Desktop build
-dotnet run --project BillusBucket/BillusBucket.csproj
-
-# Run Browser WebAssembly dev server
-dotnet run --project BillusBucket.Web/BillusBucket.Web.csproj
-
-# Publish portal-specific static browser bundles into dist/
-pwsh ./tools/publish_web.ps1 -Platform local -CreateZip
-pwsh ./tools/publish_web.ps1 -Platform crazygames -CreateZip
-pwsh ./tools/publish_web.ps1 -Platform poki -CreateZip
-```
-
-## Online profiles
-
-The web build uses Cloudflare Workers + D1. Players can set a name in the leaderboard and use their Save Code on another device to restore their name and personal best. Keep this code private: it grants access to that profile. Offline scores remain on the current device; they are not a durable submission queue.
-
-See [Cloudflare setup](backend/cloudflare/README.md) for the active backend. Supabase is an alternative backend, not a required second service. Google Play Games and Apple Game Center sign-in are not implemented.
+- [Learning the code](docs/learning-the-game.md): where to start, and how one frame of the game works
+- [Browser version and leaderboards](docs/browser-and-leaderboards.md)
+- [Hosting the game](docs/game-hosting.md)
+- [Setting up the leaderboard](backend/cloudflare/README.md)

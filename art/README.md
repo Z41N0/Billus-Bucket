@@ -28,7 +28,7 @@ $assetRoot = (Resolve-Path BillusBucket/Assets).Path.Replace('\', '/')
 & 'D:\aseprite\build\bin\aseprite.exe' -b --script-param "root=$assetRoot" --script tools/draw_assets.lua
 ```
 
-Wait for Aseprite to finish before building the game. The game copies runtime assets to its output during the build. Generate review screenshots with `--art-review art/review` as documented in the main README.
+Wait for Aseprite to finish before building the game. The game copies runtime assets to its output during the build. Generate review screenshots with `--art-review art/review`.
 
 ## Style rules
 
